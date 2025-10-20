@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+      integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA=="
+      crossorigin="anonymous"
+    /> -->
+    <link rel="stylesheet" href="style.css" />
+    <title>我叫小土豆</title>
+  </head>
+
+  <style>
+
+* {
+  box-sizing: border-box; /* to avoid width problems if padding */
+}
+
+body {
+  font-family: "Muli", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden; /* to hide scrollbars */
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  width: 90vw;
+}
+
+.panel {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 80vh;
+  border-radius: 50px;
+  color: #fff;
+  cursor: pointer;
+  flex: 0.5;
+  margin: 10px;
+  position: relative;
+  transition: flex 0.7s ease-in;
+  -webkit-transition: all 700ms ease-in;
+}
+
+.panel h3 {
+  font-size: 24px;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  margin: 0;
+  opacity: 0;
+}
+
+.panel.active {
+  flex: 5;
+}
+
+.panel.active h3 {
+  opacity: 1;
+  transition: opacity 0.3s ease-in 0.4s;
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 100vw;
+  }
+
+  .panel {
+    flex: 1;
+    margin: 5px;
+    height: 40vh;
+  }
+
+  .panel.active {
+    flex: 3;
+  }
+}
+
+
+
+  </style>
+  <body>
+    <div class="container">
+      <div
+        class="panel active"
+        style="
+          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b1b4c73.jpg');
+        "
+      >
+        <h3>小土豆叫马晓然</h3>
+      </div>
+      <div
+        class="panel"
+        style="
+          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b1ce0eb.jpg');
+        "
+      >
+        <h3>小土豆叫马晓然</h3>
+      </div>
+      <div
+        class="panel"
+        style="
+          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b26ad46.jpg');
+        "
+      >
+        <h3>小土豆叫马晓然</h3>
+      </div>
+      <div
+        class="panel"
+        style="
+          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b28e41b.jpg');
+        "
+      >
+        <h3>小土豆叫马晓然</h3>
+      </div>
+      <div
+        class="panel"
+        style="
+          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b2b30dc.jpg');
+        "
+      >
+        <h3>小土豆叫马晓然</h3>
+      </div>
+
+      <div class="panel" style="
+                background-image: url('https://free.picui.cn/free/2025/10/20/68f5a2cab62d8.jpg');
+              ">
+        <h3>小土豆叫马晓然</h3>
+      </div>
+        <div class="panel" style="
+                  background-image: url('https://free.picui.cn/free/2025/10/20/68f5a2cd77ffc.jpg');
+                ">
+          <h3>小土豆叫马晓然</h3>
+        </div>
+
+
+
+
+    </div>
+    <script >
+
+  const panels = document.querySelectorAll(".panel");
+
+  panels.forEach((panel) => {
+    panel.addEventListener("click", () => {
+      removeActiveClasses();
+      panel.classList.add("active");
+    });
+  });
+
+  const removeActiveClasses = () => {
+    panels.forEach((panel) => {
+      panel.classList.remove("active");
+    });
+  };
+
+    </script>
+  </body>
+</html>
