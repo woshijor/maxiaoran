@@ -3,164 +3,154 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <link
+    <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
       integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA=="
       crossorigin="anonymous"
-    /> -->
-    <link rel="stylesheet" href="style.css" />
-    <title>我叫小土豆</title>
-  </head>
+    />
+    <style>
 
-  <style>
+      @import url("https://fonts.googleapis.com/css?family=Open+Sans&display=swap");
 
 * {
-  box-sizing: border-box; /* to avoid width problems if padding */
+  box-sizing: border-box;
 }
 
 body {
-  font-family: "Muli", sans-serif;
+  background-color: #222457;
+  font-family: "Open Sans", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100vh;
-  overflow: hidden; /* to hide scrollbars */
   margin: 0;
 }
 
-.container {
-  display: flex;
-  width: 90vw;
-}
-
-.panel {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 80vh;
-  border-radius: 50px;
-  color: #fff;
-  cursor: pointer;
-  flex: 0.5;
-  margin: 10px;
+.phone {
   position: relative;
-  transition: flex 0.7s ease-in;
-  -webkit-transition: all 700ms ease-in;
+  overflow: hidden;
+  border: 3px solid #eee;
+  border-radius: 15px;
+  height: 600px;
+  width: 340px;
 }
 
-.panel h3 {
-  font-size: 24px;
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  margin: 0;
+.phone .content {
   opacity: 0;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: calc(100% - 60px);
+  width: 100%;
+  transition: opacity 0.4s ease;
 }
 
-.panel.active {
-  flex: 5;
-}
-
-.panel.active h3 {
+.phone .content.show {
   opacity: 1;
-  transition: opacity 0.3s ease-in 0.4s;
 }
 
-@media (max-width: 480px) {
-  .container {
-    width: 100vw;
-  }
-
-  .panel {
-    flex: 1;
-    margin: 5px;
-    height: 40vh;
-  }
-
-  .panel.active {
-    flex: 3;
-  }
+nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
 }
 
+nav ul {
+  background-color: #fff;
+  display: flex;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  height: 60px;
+}
 
+nav li {
+  color: #6461a2;
+  cursor: pointer;
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+}
 
-  </style>
+nav ul li p {
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+nav ul li:hover,
+nav ul li.active {
+  color: #222457;
+}
+
+    </style>
+    <title>Mobile Tab Navigation</title>
+  </head>
   <body>
-    <div class="container">
-      <div
-        class="panel active"
-        style="
-          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b1b4c73.jpg');
-        "
-      >
-        <h3>小土豆叫马晓然</h3>
-      </div>
-      <div
-        class="panel"
-        style="
-          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b1ce0eb.jpg');
-        "
-      >
-        <h3>小土豆叫马晓然</h3>
-      </div>
-      <div
-        class="panel"
-        style="
-          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b26ad46.jpg');
-        "
-      >
-        <h3>小土豆叫马晓然</h3>
-      </div>
-      <div
-        class="panel"
-        style="
-          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b28e41b.jpg');
-        "
-      >
-        <h3>小土豆叫马晓然</h3>
-      </div>
-      <div
-        class="panel"
-        style="
-          background-image: url('https://free.picui.cn/free/2025/10/20/68f598b2b30dc.jpg');
-        "
-      >
-        <h3>小土豆叫马晓然</h3>
-      </div>
-
-      <div class="panel" style="
-                background-image: url('https://free.picui.cn/free/2025/10/20/68f5a2cab62d8.jpg');
-              ">
-        <h3>小土豆叫马晓然</h3>
-      </div>
-        <div class="panel" style="
-                  background-image: url('https://free.picui.cn/free/2025/10/20/68f5a2cd77ffc.jpg');
-                ">
-          <h3>小土豆叫马晓然</h3>
-        </div>
-
-
-
-
+    <div class="phone">
+      <img
+        src="https://free.picui.cn/free/2025/10/20/68f5a2cab62d8.jpg"
+        alt="xiaotudou"
+        class="content show"
+      />
+      <img
+        src="https://free.picui.cn/free/2025/10/20/68f598b4812fc.jpg"
+        alt="mama"
+        class="content"
+      />
+      <img
+        src="https://free.picui.cn/free/2025/11/04/69095950dc928.jpg"
+        alt="baba"
+        class="content"
+      />
+      <img
+        src="https://free.picui.cn/free/2025/10/20/68f598b1ce0eb.jpg"
+        alt="hasihixiaotudou"
+        class="content"
+      />
+      <nav>
+        <ul>
+          <li class="active">
+            <i class="fas fa-home"></i>
+            <p>小土豆</p>
+          </li>
+          <li>
+            <i class="fas fa-box"></i>
+            <p>妈妈</p>
+          </li>
+          <li>
+            <i class="fas fa-book-open"></i>
+            <p>爸爸</p>
+          </li>
+          <li>
+            <i class="fas fa-users"></i>
+            <p>还是小土豆</p>
+          </li>
+        </ul>
+      </nav>
     </div>
     <script >
 
-  const panels = document.querySelectorAll(".panel");
+      const contents = document.querySelectorAll(".content");
+        const listItems = document.querySelectorAll("nav ul li");
 
-  panels.forEach((panel) => {
-    panel.addEventListener("click", () => {
-      removeActiveClasses();
-      panel.classList.add("active");
-    });
-  });
+        const hideAllContents = () => {
+          contents.forEach((content) => content.classList.remove("show"));
+        };
+        const hideAllItems = () => {
+          listItems.forEach((item) => item.classList.remove("active"));
+        };
 
-  const removeActiveClasses = () => {
-    panels.forEach((panel) => {
-      panel.classList.remove("active");
-    });
-  };
-
+        listItems.forEach((item, index) => {
+          item.addEventListener("click", () => {
+            hideAllContents();
+            hideAllItems();
+            item.classList.add("active");
+            contents[index].classList.add("show");
+          });
+        });
     </script>
   </body>
 </html>
